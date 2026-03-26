@@ -1,66 +1,78 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import styled from "styled-components";
+
+import {useState} from "react";
+import Link from "next/link";
+
+const PageWrapper = styled.div`
+    background-color: #cccccc;
+    height: 100vh;
+`;
+
+const StyledDiv = styled.div`
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    margin: 13% 20%;
+    border-radius: 8px;
+`;
+
+const StyledH1 = styled.h1`
+    font-family: "Lucida Console", "Courier New", monospace;
+    padding: 2%;
+    background-color: white;
+    font-size: 40px;
+`;
+
+const StyledH2 = styled.h2`
+    font-family: "Lucida Console", "Courier New", monospace;
+    padding: 2% 0;
+    text-align: center;
+`;
+
+const StyledP = styled.p`
+    font-family: "Lucida Console", "Courier New", monospace;
+    background-color: white;
+    text-align: center;
+`;
+
+const StyledInput = styled.input`
+    font-family: "Lucida Console", "Courier New", monospace;
+    background-color: white;
+    margin: 2% 5%;
+    padding: 1%;
+`;
+
+const StyledLink = styled(Link)`
+    font-family: "Lucida Console", "Courier New", monospace;
+    background-color: crimson;
+    margin: 2% 40%;
+    padding: 2%;
+    color: white;
+    text-decoration: none;
+    font-weight: bolder;
+    font-size: larger;
+    border-radius: 5px;
+    text-align: center;
+`;
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+    const [route, setRoute] = useState("");
+
+    return (
+        <PageWrapper>
+            <StyledH1>CS391 MBTA Alerts App</StyledH1>
+            <StyledDiv>
+                <StyledH2>Find the alerts for any MBTA Train or Subway route!</StyledH2>
+                <StyledP>
+                    Enter a Train or Subway route below to get the current alerts. <br/>
+                    Please enter one of the following: <br/>
+                    Red, Orange, Blue, Mattapan, Green-B, Green-C, Green-D, or Green-E
+                </StyledP>
+                <StyledInput type="text" value={route} placeholder="Enter route name" onChange={(e) => setRoute(e.target.value)} />
+                <StyledLink href={`/${route}`}>Get Alerts</StyledLink>
+            </StyledDiv>
+        </PageWrapper>
+    );
 }
