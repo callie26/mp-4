@@ -1,6 +1,5 @@
 import React from "react";
 import {Metadata} from "next";
-import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 export default function RootLayout({children,}: Readonly<{ children: React.ReactNode;}>) {
   return (
       <html lang="en">
-        <body>
+        <body style={{margin: 0, boxSizing: 'border-box'}}>
         {children}
         </body>
       </html>

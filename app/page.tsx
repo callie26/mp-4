@@ -20,7 +20,7 @@ const StyledDiv = styled.div`
 
 const StyledH1 = styled.h1`
     font-family: "Lucida Console", "Courier New", monospace;
-    padding: 2%;
+    padding-bottom: 2%;
     background-color: white;
     font-size: 40px;
 `;
